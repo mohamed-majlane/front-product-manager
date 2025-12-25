@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
           target: 'https://calls-dev-153-1-beta.codnetwork.vip',
           changeOrigin: true,
           secure: false,
-          rewrite: (path) => path.replace(/^\/api\//, '/api/v2/admin/'),
+          rewrite: (path) => path.replace(/^\/api\//, '/api/v2/product-manager/'),
         }
       },
     },
