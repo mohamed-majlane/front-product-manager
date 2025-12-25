@@ -1,0 +1,10 @@
+.idea
+ui-kit
+ui-core
+ui-app
+theme
+node_modules
+dist
+.cache/*
+!.cache/rules
+.npmrc

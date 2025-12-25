@@ -1,0 +1,33 @@
+{
+  "mode": "git",
+  "packages": {
+    "ui-core": {
+      "repo": "@cod-network/ui-core",
+      "dir": "ui-core",
+      "clone": true,
+      "lock": "1.10.0",
+      "build": true
+    },
+    "ui-kit": {
+      "repo": "@cod-network/ui-kit",
+      "dir": "ui-kit",
+      "clone": true,
+      "lock": "1.9.0",
+      "build": true
+    },
+    "ui-app": {
+      "repo": "@cod-network/ui-app",
+      "dir": "ui-app",
+      "clone": true,
+      "lock": "1.0.0",
+      "build": true
+    },
+    "ui-theme": {
+      "repo": "@cod-network/ui-theme-bo",
+      "dir": "theme",
+      "clone": true,
+      "lock": "1.4.0",
+      "build": true
+    }
+  }
+}

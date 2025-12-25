@@ -1,0 +1,104 @@
+<template>
+  <content-block
+      title=""
+      :total="totalRecords"
+      :icon="CgShoppingCart"
+      :breadcrumbs="[
+          { text: ''},
+          { text: ''},
+        ]"
+  >
+        <template #button>
+          <div class="flex gap-2">
+
+            <ActionMenu
+              :buttons="[
+                {
+                  type: 'export',
+                  datatableRef: 'dataTableCustom'
+                }
+              ]"
+              buttonClass="bg-blue-900 text-white font-semibold rounded-md"
+            />
+          </div>
+        </template>
+        <template #data-content>
+          <data-table-custom ref="dataTableCustom" :items="items" :filters="filters" :headers="headers" endpoint="" @dataReceived="handleItems" :page-sizes="pageSizes">
+            <template #item.actions="{ item }">
+              <div class="flex justify-evenly items-center text-xl">
+                <el-tooltip placement="top">
+                  <template #content>
+                    <div class="whitespace-normal">
+                      Show
+                    </div>
+                  </template>
+                  <router-link :to="{ name: 'show-', params: { id: item.id } }" class="text-lg">
+                    <ui-button variant="ghost" size="icon" shape="round" class="[&_svg]:size-5" >
+                      <GlEye class="text-primary"></GlEye>
+                    </ui-button>
+                  </router-link>
+                </el-tooltip>
+            </template>
+          </data-table-custom>
+        </template>
+  </content-block>
+</template>
+
+<script lang="ts">
+import { ContentBlock } from '@cod-network/ui-theme-bo';
+// @ts-ignore - icon library relies on bundler resolution
+import { GlEye, BxAddToQueue, CgShoppingCart, BxEdit } from '@kalimahapps/vue-icons';
+import { IFilter, IPaginatorResponse, IColumn, IPageSizes, descriptorService } from '@cod-network/ui-core';
+import { Modal, emitError, ActionMenu, DataTable, UiButton } from '@cod-network/ui-kit';
+
+export default {
+  name: '',
+  components: {
+    ContentBlock,
+    CgShoppingCart,
+    GlEye,
+    BxAddToQueue,
+  BxEdit,
+    Modal,
+    ActionMenu,
+    DataTableCustom: DataTable,
+    UiButton
+  },
+  setup() {
+    return {
+      GlEye,
+      BxAddToQueue,
+      CgShoppingCart,
+      BxEdit,
+    };
+  },
+  data() {
+    return {
+      items: [] as any[],
+      headers: [] as IColumn[],
+      filters: [] as IFilter[],
+      pageSizes: {} as IPageSizes,
+      totalRecords: 0,
+    };
+  },
+  methods: {
+    handleItems(response: IPaginatorResponse) {
+      this.items = response.data;
+      this.totalRecords = response.meta?.pagination?.total || 0;
+    }
+  },
+  async created() {
+    try {
+      const { data } = await descriptorService.getListDescriptor("");
+      const { columns, filters, page_sizes } = data;
+
+      this.headers = columns;
+      this.headers.push({ title: "Actions", value: "actions", listable: { enabled: true, index: 999 }});
+      this.filters = filters;
+      this.pageSizes = page_sizes;
+    } catch (error) {
+      emitError(error);
+    }
+  },
+}
+</script>
